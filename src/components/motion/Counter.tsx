@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  useInView,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "motion/react";
+import { useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { useInViewSafe } from "@/components/motion/use-in-view-safe";
 
 export function Counter({
   to,
@@ -18,7 +14,7 @@ export function Counter({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInViewSafe(ref, 60);
   const reduced = useReducedMotion();
   const value = useMotionValue(0);
   const spring = useSpring(value, { stiffness: 60, damping: 20 });

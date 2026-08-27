@@ -1,67 +1,68 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useInViewSafe } from "@/components/motion/use-in-view-safe";
+import { cn } from "@/lib/utils";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
 
-const offsets: Record<Direction, { x: number; y: number }> = {
-  up: { x: 0, y: 28 },
-  down: { x: 0, y: -28 },
-  left: { x: 28, y: 0 },
-  right: { x: -28, y: 0 },
-  none: { x: 0, y: 0 },
+const directions: Record<Direction, string> = {
+  up: "reveal-up",
+  down: "reveal-down",
+  left: "reveal-left",
+  right: "reveal-right",
+  none: "",
 };
 
+/**
+ * Fades its child in as it comes into view. Both halves of that — the hidden
+ * state and the move out of it — live in CSS, so a photograph inside one is
+ * never at the mercy of a script that failed to load or an observer that never
+ * fired. See `.reveal` in globals.css.
+ */
 export function Reveal({
   children,
   delay = 0,
   direction = "up",
   className,
-  once = true,
 }: {
   children: ReactNode;
   delay?: number;
   direction?: Direction;
   className?: string;
-  once?: boolean;
 }) {
-  const reduced = useReducedMotion();
-  const offset = reduced ? offsets.none : offsets[direction];
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useInViewSafe(ref);
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, margin: "-80px" }}
-      transition={{ duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
+    <div
+      ref={ref}
+      data-shown={shown}
+      style={
+        delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined
+      }
+      className={cn("reveal", directions[direction], className)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 /** Staggers its direct children as they scroll into view. */
 export function RevealGroup({
   children,
-  stagger = 0.08,
   className,
 }: {
   children: ReactNode;
-  stagger?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useInViewSafe(ref, 60);
+
   return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={{ visible: { transition: { staggerChildren: stagger } } }}
-    >
+    <div ref={ref} data-shown={shown} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -72,20 +73,5 @@ export function RevealItem({
   children: ReactNode;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: reduced ? 0 : 24 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("reveal-item", className)}>{children}</div>;
 }

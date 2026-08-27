@@ -1,12 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, type CSSProperties } from "react";
+import { useInViewSafe } from "@/components/motion/use-in-view-safe";
 import { cn } from "@/lib/utils";
 
 /**
- * Reveals a heading word by word from behind a mask. Each line is its own
- * overflow-hidden row, so the words slide up out of nothing rather than
- * fading in place.
+ * Reveals a heading line by line from behind a mask. Each line is its own
+ * overflow-hidden row, so the words slide up out of nothing rather than fading
+ * in place.
+ *
+ * The mask is the whole risk here: a line parked below its row is a line that
+ * is not on the page at all. So the offset is applied only under `.js`, and the
+ * slide is a CSS transition — the heading is legible whether or not anything
+ * ever animates it. See `.split-line` in globals.css.
  */
 export function SplitText({
   lines,
@@ -14,59 +20,30 @@ export function SplitText({
   lineClassName,
   delay = 0,
   as: Tag = "h1",
-  play = "mount",
 }: {
   lines: readonly string[];
   className?: string;
   lineClassName?: string;
   delay?: number;
   as?: "h1" | "h2" | "p" | "div";
-  play?: "mount" | "inView";
 }) {
-  const reduced = useReducedMotion();
-  const MotionTag = motion[Tag];
-
-  const animateProps =
-    play === "mount"
-      ? { animate: "visible" as const }
-      : {
-          whileInView: "visible" as const,
-          viewport: { once: true, margin: "-80px" },
-        };
+  const ref = useRef<HTMLHeadingElement>(null);
+  const shown = useInViewSafe(ref);
 
   return (
-    <MotionTag
-      className={className}
-      initial="hidden"
-      {...animateProps}
-      variants={{
-        visible: {
-          transition: { staggerChildren: 0.07, delayChildren: delay },
-        },
-      }}
-      aria-label={lines.join(" ")}
-    >
+    <Tag ref={ref} data-shown={shown} className={className} aria-label={lines.join(" ")}>
       {lines.map((line, i) => (
         <span
           key={i}
-          className={cn("block overflow-hidden pb-[0.08em]", lineClassName)}
+          className={cn("split-line block overflow-hidden pb-[0.08em]", lineClassName)}
+          style={
+            { "--reveal-delay": `${delay + i * 0.07}s` } as CSSProperties
+          }
           aria-hidden
         >
-          <motion.span
-            className="block will-change-transform"
-            variants={{
-              hidden: { y: reduced ? 0 : "110%", opacity: reduced ? 0 : 1 },
-              visible: {
-                y: "0%",
-                opacity: 1,
-                transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {line}
-          </motion.span>
+          <span className="block will-change-transform">{line}</span>
         </span>
       ))}
-    </MotionTag>
+    </Tag>
   );
 }

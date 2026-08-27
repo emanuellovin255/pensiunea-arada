@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -69,15 +69,19 @@ export function Hero({
       </motion.div>
 
       <div className="shell relative z-10">
-        <motion.p
-          className="eyebrow flex items-center gap-3 text-amber"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        <p
+          className="rise eyebrow flex items-center gap-3 text-amber"
+          style={
+            {
+              "--rise-y": "12px",
+              "--rise-dur": "0.7s",
+              "--rise-delay": "0.15s",
+            } as CSSProperties
+          }
         >
           <span className="h-px w-8 bg-amber" />
           {ui.hero.eyebrow}
-        </motion.p>
+        </p>
 
         <SplitText
           lines={ui.hero.titleLines}
@@ -86,20 +90,16 @@ export function Hero({
         />
 
         <div className="mt-6 grid gap-6 md:mt-10 md:gap-8 md:grid-cols-12 md:items-end">
-          <motion.p
-            className="max-w-xl text-[0.9375rem] leading-relaxed text-bone/75 md:col-span-6 md:text-lg"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          <p
+            className="rise max-w-xl text-[0.9375rem] leading-relaxed text-bone/75 md:col-span-6 md:text-lg"
+            style={{ "--rise-delay": "0.7s" } as CSSProperties}
           >
             {ui.hero.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:col-span-6 md:justify-end"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.82, ease: [0.16, 1, 0.3, 1] }}
+          <div
+            className="rise flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:col-span-6 md:justify-end"
+            style={{ "--rise-delay": "0.82s" } as CSSProperties}
           >
             <div className="flex flex-col gap-0.5 sm:mr-4 sm:items-end">
               <span className="text-xs font-medium tracking-wide text-bone/45 uppercase">
@@ -126,14 +126,12 @@ export function Hero({
             >
               {ui.hero.ctaSecondary}
             </ButtonLink>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="mt-12 hidden items-center justify-between border-t border-bone/10 pt-6 text-xs text-bone/40 md:mt-16 md:flex"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
+        <div
+          className="rise mt-12 hidden items-center justify-between border-t border-bone/10 pt-6 text-xs text-bone/40 md:mt-16 md:flex"
+          style={{ "--rise-y": "0px", "--rise-delay": "1s" } as CSSProperties}
         >
           <span className="flex items-center gap-2">
             <Icon name="ChevronDown" className="size-4 animate-bounce" />
@@ -153,7 +151,7 @@ export function Hero({
             <Icon name="Phone" className="size-3.5" />
             {siteConfig.phones[0].display}
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

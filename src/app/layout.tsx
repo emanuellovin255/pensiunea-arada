@@ -67,6 +67,15 @@ export default function RootLayout({
   return (
     <html lang="ro" className={figtree.variable} suppressHydrationWarning>
       <body className="min-h-dvh bg-ink text-bone antialiased">
+        {/* Arms the scroll reveals, before the first paint so nothing flashes
+            in and back out. Everything they hide stays hidden only for as long
+            as this class is on the document — if the script never runs, the
+            page renders with its photographs plainly visible instead. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js")`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd()) }}

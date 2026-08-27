@@ -140,3 +140,128 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Scroll reveals.
+ *
+ * Visibility here belongs to CSS, never to JavaScript. Every photograph on the
+ * site sits inside one of these, and the old wrappers held their subject at
+ * `opacity: 0` until an animation library moved it — so a script that never
+ * ran, a frame loop that never ticked, or an observer that stayed silent did
+ * not cost an animation, it cost the photographs: the page came up with its
+ * layout and its text and no images anywhere.
+ *
+ * The hidden state is therefore gated on `.js`, which the inline script in the
+ * document sets before the first paint. No script, no hidden state — the page
+ * simply renders. And the move itself is a plain transition, so it runs on the
+ * compositor rather than on a JavaScript frame loop.
+ */
+.js .reveal,
+.js .reveal-item {
+  opacity: 0;
+  transition:
+    opacity 0.75s var(--ease-out-expo) var(--reveal-delay, 0s),
+    transform 0.75s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+
+.js .reveal {
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 0), 0);
+}
+
+.js .reveal-item {
+  transform: translate3d(0, 24px, 0);
+}
+
+.js .reveal[data-shown="true"],
+.js [data-shown="true"] > .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-up {
+  --reveal-y: 28px;
+}
+.reveal-down {
+  --reveal-y: -28px;
+}
+.reveal-left {
+  --reveal-x: 28px;
+}
+.reveal-right {
+  --reveal-x: -28px;
+}
+
+/* The stagger. Written out rather than computed because the items are mapped
+   from data and do not know their own position. */
+.js .reveal-item:nth-child(2) {
+  --reveal-delay: 0.08s;
+}
+.js .reveal-item:nth-child(3) {
+  --reveal-delay: 0.16s;
+}
+.js .reveal-item:nth-child(4) {
+  --reveal-delay: 0.24s;
+}
+.js .reveal-item:nth-child(5) {
+  --reveal-delay: 0.32s;
+}
+.js .reveal-item:nth-child(6) {
+  --reveal-delay: 0.4s;
+}
+.js .reveal-item:nth-child(7) {
+  --reveal-delay: 0.48s;
+}
+.js .reveal-item:nth-child(n + 8) {
+  --reveal-delay: 0.56s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal-item {
+    transform: none;
+  }
+}
+
+/* Headings revealed from behind a mask — same rule as `.reveal`: the offset
+   exists only while the document says a script is running to take it away. */
+.js .split-line > span {
+  transform: translate3d(0, 110%, 0);
+  transition: transform 0.9s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+
+.js [data-shown="true"] > .split-line > span {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .split-line > span {
+    transform: none;
+  }
+}
+
+/* Page cross-fade. No `animation-fill-mode`, deliberately: outside the 0.35s
+   the element is simply visible, so nothing here can stall the page away. */
+.js .page-enter {
+  animation: page-enter 0.35s var(--ease-out-expo);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mount fade-ups — the hero copy. Same contract as `.page-enter`: the offset
+   exists only under `.js`, and it is an animation rather than a transition, so
+   it needs nothing from JavaScript once the class is on the document. */
+.js .rise {
+  animation: rise var(--rise-dur, 0.8s) var(--ease-out-expo)
+    var(--rise-delay, 0s) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise-y, 16px), 0);
+  }
+}
