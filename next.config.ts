@@ -6,6 +6,20 @@ const nextConfig: NextConfig = {
   // lockfile on the Desktop.
   turbopack: { root: process.cwd() },
   images: {
+    // Served straight from `public/` rather than through Vercel's optimizer.
+    // That optimizer answers `/_next/image` with 402 Payment Required on this
+    // account — the transformation quota is spent — so every photograph on the
+    // deployed site came back broken while the raw files beside them served
+    // fine. Unoptimized is the honest trade here: the originals are already
+    // sized for the page (20 files, 3 MB in total, the largest 473 KB) and
+    // everything below the fold is lazy, whereas an optimizer that returns 402
+    // is not a trade at all.
+    //
+    // The formats and widths below only apply through the optimizer, so they
+    // are inert while this flag is set. They are kept so that turning image
+    // optimization back on — a plan change on Vercel, or a build-time
+    // pipeline — is a one-line revert.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [400, 640, 828, 1080, 1280, 1600, 1920, 2560],
   },
