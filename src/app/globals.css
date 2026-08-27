@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — taken from the property itself: anthracite cladding, the yellow
+     of the logo door and the interior furniture, and the four door colours
+     that give each room its own front. */
+  --color-ink: #16171a;
+  --color-ink-soft: #1e2024;
+  --color-ink-line: #2b2e33;
+  --color-bone: #f4f2ed;
+  --color-bone-soft: #e9e5dc;
+  --color-bone-line: #d8d2c6;
+  --color-bone-dim: #a5a49f;
+
+  --color-amber: #f2b705;
+  --color-amber-dark: #cf9a00;
+
+  /* The doors. Used as hairlines and markers, never as backgrounds. */
+  --color-poppy: #c8342b;
+  --color-tangerine: #e07b28;
+  --color-moss: #6b8f3f;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --spacing-section: 7.5rem;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ken-burns: ken-burns 28s var(--ease-in-out-quart) infinite alternate;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.04) translate3d(-1%, -0.5%, 0);
+    }
+    to {
+      transform: scale(1.16) translate3d(1.5%, 1%, 0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Amber is far too light to carry pale text, so anything sitting on it
+     switches to ink — including the selection highlight. */
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Lenis drives scrolling; native smooth-scroll would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Oversized editorial headings: tight tracking, near-solid leading. */
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (width >= 48rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .shell {
+      padding-inline: 4rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
