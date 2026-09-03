@@ -21,9 +21,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const title = "Pensiunea Arada — Cazare Arad, camere hoteliere la preț de pensiune";
+const title = "Pensiunea Arada — cazare în Arad, pensiune de 3 stele";
 const description =
-  "Pensiune de 3 stele pe DN 7, la intrarea în Arad dinspre Deva și București. Șase camere cu aer condiționat și baie proprie, parcare iluminată în curte, mic dejun. De la 170 lei pe noapte.";
+  "Pensiune de 3 stele pe DN 7, la intrarea în Arad dinspre Deva. Camere cu aer condiționat și baie proprie, parcare în curte. De la 170 lei pe noapte.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

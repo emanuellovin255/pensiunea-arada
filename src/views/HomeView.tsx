@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/routes";
@@ -19,6 +19,7 @@ import { Counter } from "@/components/motion/Counter";
 import { UnitCard } from "@/components/sections/UnitCard";
 import { AmenityList } from "@/components/sections/AmenityList";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { blurBackdrop } from "@/lib/image-style";
 
 /** The four things guests actually mention, each tied to a real amenity. */
 const REASONS = [
@@ -110,13 +111,16 @@ export function HomeView() {
           <div className="lg:col-span-5">
             <Reveal direction="left">
               <Parallax className="aspect-3/2 rounded-2xl lg:aspect-3/4" amount={8}>
-                <Image
+                <div
+                  aria-hidden
+                  style={blurBackdrop(courtyardLounge.blurDataURL)}
+                  className="absolute inset-0 bg-cover bg-center"
+                />
+                <Photo
                   src={courtyardLounge.src}
                   alt={courtyardLounge.alt}
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={courtyardLounge.blurDataURL}
                   className="object-cover"
                 />
               </Parallax>
@@ -239,9 +243,10 @@ export function HomeView() {
             >
               <Link
                 href={href("gallery")}
-                className="group relative block size-full overflow-hidden rounded-xl bg-ink"
+                style={blurBackdrop(item.blurDataURL)}
+                className="group relative block size-full overflow-hidden rounded-xl bg-ink bg-cover bg-center"
               >
-                <Image
+                <Photo
                   src={item.src}
                   alt={item.alt}
                   width={item.width}
@@ -251,8 +256,6 @@ export function HomeView() {
                       ? "(min-width: 768px) 66vw, 100vw"
                       : "(min-width: 768px) 33vw, 50vw"
                   }
-                  placeholder="blur"
-                  blurDataURL={item.blurDataURL}
                   className="size-full object-cover transition-transform duration-[0.9s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
                 />
               </Link>

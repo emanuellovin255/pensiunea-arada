@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { useInViewSafe } from "@/components/motion/use-in-view-safe";
@@ -9,6 +9,7 @@ import { galleryFilters } from "@/data/gallery";
 import { Lightbox } from "@/components/gallery/Lightbox";
 import { cn } from "@/lib/utils";
 import { ui, fill } from "@/content/ui";
+import { blurBackdrop } from "@/lib/image-style";
 
 type FilterId = (typeof galleryFilters)[number]["id"];
 
@@ -114,19 +115,22 @@ function Tile({
       // can cost the animation but never the photograph.
       layout
       data-shown={shown}
-      style={{ "--reveal-delay": `${Math.min(index, 8) * 0.03}s` } as CSSProperties}
+      style={
+        {
+          "--reveal-delay": `${Math.min(index, 8) * 0.03}s`,
+          ...blurBackdrop(item.blurDataURL),
+        } as CSSProperties
+      }
       onClick={onOpen}
-      className="reveal group mb-3 block w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-soft md:mb-4"
+      className="reveal group mb-3 block w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-soft bg-cover bg-center md:mb-4"
       aria-label={item.alt}
     >
-      <Image
+      <Photo
         src={item.src}
         alt={item.alt}
         width={item.width}
         height={item.height}
         sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
-        placeholder="blur"
-        blurDataURL={item.blurDataURL}
         loading={index < 8 ? "eager" : "lazy"}
         className="h-auto w-full transition-transform duration-[0.9s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
       />

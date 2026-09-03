@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { ui, fill } from "@/content/ui";
 import { href } from "@/lib/routes";
 import { units, doorClass } from "@/data/units";
@@ -12,6 +12,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { AmenityList } from "@/components/sections/AmenityList";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { blurBackdrop } from "@/lib/image-style";
 
 /**
  * One page for all three room types rather than a detail page each. With six
@@ -152,8 +153,11 @@ export function UnitsView() {
                     key={photo.src}
                     className={i === 0 ? "col-span-2 aspect-3/2" : "aspect-4/3"}
                   >
-                    <div className="relative size-full overflow-hidden rounded-xl bg-ink">
-                      <Image
+                    <div
+                      style={blurBackdrop(photo.blurDataURL)}
+                      className="relative size-full overflow-hidden rounded-xl bg-ink bg-cover bg-center"
+                    >
+                      <Photo
                         src={photo.src}
                         alt={`${unit.kind} ${unit.name} — Pensiunea Arada`}
                         fill
@@ -162,8 +166,6 @@ export function UnitsView() {
                             ? "(min-width: 1024px) 58vw, 100vw"
                             : "(min-width: 1024px) 29vw, 50vw"
                         }
-                        placeholder="blur"
-                        blurDataURL={photo.blurDataURL}
                         className="object-cover"
                       />
                     </div>

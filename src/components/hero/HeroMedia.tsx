@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { MediaImage } from "@/data/images.generated";
 import { siteConfig } from "@/config/site";
+import { blurBackdrop } from "@/lib/image-style";
 
 type Mode = "unknown" | "video" | "slides";
 
@@ -128,19 +129,15 @@ export function HeroMedia({ slides }: { slides: MediaImage[] }) {
                 on a wider screen reads as depth rather than as bars. */}
             <div
               aria-hidden
-              style={{
-                backgroundImage: `url(${slides[index].blurDataURL})`,
-              }}
+              style={blurBackdrop(slides[index].blurDataURL)}
               className="absolute inset-0 scale-110 bg-cover bg-center opacity-55"
             />
-            <Image
+            <Photo
               src={slides[index].src}
               alt=""
               fill
               priority={index === 0}
               sizes="(min-width: 768px) 100vw, 96vw"
-              placeholder="blur"
-              blurDataURL={slides[index].blurDataURL}
               // Contain, not cover: cropping is what hid two thirds of these
               // photographs. Ken Burns would crop the edges back off, so it
               // goes with it.

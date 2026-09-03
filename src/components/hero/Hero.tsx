@@ -12,6 +12,7 @@ import { href } from "@/lib/routes";
 import { siteConfig } from "@/config/site";
 import type { MediaImage } from "@/data/images.generated";
 import { HeroMedia } from "@/components/hero/HeroMedia";
+import { blurBackdrop } from "@/lib/image-style";
 import { SplitText } from "@/components/motion/SplitText";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -50,7 +51,7 @@ export function Hero({
           with the photograph for free rather than dropping it on flat ink. */}
       <div
         aria-hidden
-        style={{ backgroundImage: `url(${slides[0].blurDataURL})` }}
+        style={blurBackdrop(slides[0].blurDataURL)}
         className="absolute inset-0 scale-110 bg-cover bg-center opacity-40 md:hidden"
       />
       <div

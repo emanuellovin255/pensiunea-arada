@@ -57,7 +57,9 @@ export default async function CatchAllPage({
     <JsonLd
       data={breadcrumbJsonLd([
         { name: ui.nav.home, segments: [] },
-        { name: pageMeta[page].title, segments: [pages[page]] },
+        // The nav label, not the search title — a breadcrumb reads as a
+        // place in the site, and the titles are written for result snippets.
+        { name: ui.nav[page], segments: [pages[page]] },
       ])}
     />
   );

@@ -23,6 +23,42 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [400, 640, 828, 1080, 1280, 1600, 1920, 2560],
   },
+  // Explicit, though Next defaults to it: the HTML and the RSC payloads are
+  // large enough that an origin without a compressing proxy in front should
+  // still gzip them.
+  compress: true,
+
+  async headers() {
+    // Vercel already sends HSTS; the rest are ours. They cost nothing here —
+    // the site loads no third-party frames, scripts or plugins.
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Stops a browser from guessing a type other than the one we send.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // No one has a reason to frame this site.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Legacy, ignored by current browsers, but still audited for.
+          { key: "X-XSS-Protection", value: "1; mode=block" },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          // The site asks for none of these.
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     // The old site was a single Elementor page, so there are no internal URLs
     // to preserve — only WordPress's own entry points and the two feed paths

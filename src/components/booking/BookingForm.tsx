@@ -350,8 +350,12 @@ export function BookingForm() {
             control={control}
             render={({ field }) => (
               <div>
-                <label className="flex cursor-pointer items-start gap-3 text-sm text-bone/70">
+                <label
+                  htmlFor="terms"
+                  className="flex cursor-pointer items-start gap-3 text-sm text-bone/70"
+                >
                   <input
+                    id="terms"
                     type="checkbox"
                     checked={field.value}
                     onChange={(event) => field.onChange(event.target.checked)}

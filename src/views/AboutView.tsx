@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { href } from "@/lib/routes";
 import { houseRules, rulesWarning } from "@/data/faq";
 import { practical } from "@/data/city-guide";
@@ -13,6 +13,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ui } from "@/content/ui";
+import { blurBackdrop } from "@/lib/image-style";
 
 const story = [
   "Pensiunea Arada e la kilometrul zero al Aradului dinspre răsărit: pe DN 7, la 250 de metri după intrarea în oraș venind dinspre Deva și București, pe partea dreaptă. E genul de loc pe care îl cauți la ora unsprezece seara, când mai ai patru sute de kilometri de făcut a doua zi și nu vrei să intri în oraș ca să dormi.",
@@ -72,24 +73,30 @@ export function AboutView() {
           <div className="lg:col-span-6">
             <Reveal direction="left" className="grid gap-4 sm:grid-cols-2">
               <Parallax className="aspect-2/3 rounded-2xl sm:mt-10" amount={6}>
-                <Image
+                <div
+                  aria-hidden
+                  style={blurBackdrop(portraitOne.blurDataURL)}
+                  className="absolute inset-0 bg-cover bg-center"
+                />
+                <Photo
                   src={portraitOne.src}
                   alt=""
                   fill
                   sizes="(min-width: 640px) 25vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={portraitOne.blurDataURL}
                   className="object-cover"
                 />
               </Parallax>
               <Parallax className="aspect-2/3 rounded-2xl" amount={9}>
-                <Image
+                <div
+                  aria-hidden
+                  style={blurBackdrop(portraitTwo.blurDataURL)}
+                  className="absolute inset-0 bg-cover bg-center"
+                />
+                <Photo
                   src={portraitTwo.src}
                   alt=""
                   fill
                   sizes="(min-width: 640px) 25vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={portraitTwo.blurDataURL}
                   className="object-cover"
                 />
               </Parallax>
@@ -117,13 +124,16 @@ export function AboutView() {
           <div className="lg:col-span-7">
             <Reveal direction="left">
               <Parallax className="aspect-3/2 rounded-2xl" amount={7}>
-                <Image
+                <div
+                  aria-hidden
+                  style={blurBackdrop(courtyardLounge.blurDataURL)}
+                  className="absolute inset-0 bg-cover bg-center"
+                />
+                <Photo
                   src={courtyardLounge.src}
                   alt={courtyardLounge.alt}
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={courtyardLounge.blurDataURL}
                   className="object-cover"
                 />
               </Parallax>

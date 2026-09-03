@@ -1,9 +1,10 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import type { Unit } from "@/data/units";
 import { href } from "@/lib/routes";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
+import { blurBackdrop } from "@/lib/image-style";
 import { ui } from "@/content/ui";
 
 export function UnitCard({
@@ -29,15 +30,16 @@ export function UnitCard({
     >
       {/* 3:2 — the ratio every unit photo was shot at. A 4:3 window cost
           each cover a strip off both sides for nothing. */}
-      <div className="relative aspect-3/2 overflow-hidden">
-        <Image
+      <div
+        style={blurBackdrop(unit.cover.blurDataURL)}
+        className="relative aspect-3/2 overflow-hidden bg-cover bg-center"
+      >
+        <Photo
           src={unit.cover.src}
           alt={`${unit.kind} ${unit.name}`}
           fill
           sizes={sizes}
           priority={priority}
-          placeholder="blur"
-          blurDataURL={unit.cover.blurDataURL}
           className="object-cover transition-transform duration-[1.1s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />

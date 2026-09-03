@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { GalleryItem } from "@/data/gallery";
@@ -89,14 +89,12 @@ export function Lightbox({
                   if (info.offset.x > 80) go(-1);
                 }}
               >
-                <Image
+                <Photo
                   src={current.src}
                   alt={current.alt}
                   width={current.width}
                   height={current.height}
                   sizes="(min-width: 1024px) 80vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={current.blurDataURL}
                   className="max-h-full w-auto rounded-lg object-contain select-none"
                   priority
                   draggable={false}

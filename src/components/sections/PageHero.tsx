@@ -1,10 +1,11 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { MediaImage } from "@/data/images.generated";
 import { SplitText } from "@/components/motion/SplitText";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
+import { blurBackdrop } from "@/lib/image-style";
 
 export type Crumb = { label: string; href?: string };
 
@@ -44,7 +45,7 @@ export function PageHero({
               Both go under the frame, which is why they come first. */}
           <div
             aria-hidden
-            style={{ backgroundImage: `url(${image.blurDataURL})` }}
+            style={blurBackdrop(image.blurDataURL)}
             className="absolute inset-0 scale-110 bg-cover bg-center opacity-35 md:hidden"
           />
           <div
@@ -59,18 +60,17 @@ export function PageHero({
               {
                 "--frame": `${image.width}/${image.height}`,
                 "--fr": image.width / image.height,
+                ...blurBackdrop(image.blurDataURL),
               } as CSSProperties
             }
-            className="relative mx-auto mb-8 aspect-(--frame) w-[min(100%-1.5rem,calc(40svh*var(--fr)))] overflow-hidden rounded-2xl ring-1 ring-bone/15 md:absolute md:inset-0 md:m-0 md:aspect-auto md:w-auto md:rounded-none md:ring-0"
+            className="relative mx-auto mb-8 aspect-(--frame) w-[min(100%-1.5rem,calc(40svh*var(--fr)))] overflow-hidden rounded-2xl bg-cover bg-center ring-1 ring-bone/15 md:absolute md:inset-0 md:m-0 md:aspect-auto md:w-auto md:rounded-none md:ring-0"
           >
-            <Image
+            <Photo
               src={image.src}
               alt=""
               fill
               priority
               sizes="(min-width: 768px) 100vw, 96vw"
-              placeholder="blur"
-              blurDataURL={image.blurDataURL}
               className="object-cover"
             />
           </div>

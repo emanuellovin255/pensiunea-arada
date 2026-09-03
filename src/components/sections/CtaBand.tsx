@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { href } from "@/lib/routes";
 import { siteConfig } from "@/config/site";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -6,18 +6,22 @@ import { courtyardNight } from "@/data/gallery";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
+import { blurBackdrop } from "@/lib/image-style";
 import { ui } from "@/content/ui";
 
 export function CtaBand() {
   return (
     <section className="relative overflow-hidden">
-      <Image
+      <div
+        aria-hidden
+        style={blurBackdrop(courtyardNight.blurDataURL)}
+        className="absolute inset-0 bg-cover bg-center"
+      />
+      <Photo
         src={courtyardNight.src}
         alt=""
         fill
         sizes="100vw"
-        placeholder="blur"
-        blurDataURL={courtyardNight.blurDataURL}
         className="object-cover"
       />
       <div className="absolute inset-0 bg-ink/78" />
